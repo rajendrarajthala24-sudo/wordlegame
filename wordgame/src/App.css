@@ -1,0 +1,191 @@
+.wd-app {
+  --bg: #14202b;
+  --tile: #1f2f3d;
+  --edge: #3b4f60;
+  --text: #f1f5f8;
+  --green: #3fa66b;
+  --yellow: #d9a21b;
+  --grey: #35424e;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 12px 24px;
+  box-sizing: border-box;
+}
+.wd-app *,
+.wd-app *::before,
+.wd-app *::after {
+  box-sizing: border-box;
+}
+
+.wd-header {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--edge);
+  padding-bottom: 10px;
+}
+.wd-header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  letter-spacing: 0.04em;
+}
+
+.wd-new {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  padding: 8px 14px;
+  font: inherit;
+  cursor: pointer;
+}
+.wd-new:hover {
+  background: var(--tile);
+}
+.wd-new:focus-visible,
+.wd-key:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.wd-toast {
+  height: 32px;
+  margin-top: 8px;
+  font-size: 0.95rem;
+  color: var(--yellow);
+}
+
+.wd-board {
+  display: grid;
+  gap: 6px;
+  margin: 4px 0 14px;
+}
+.wd-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.wd-tile {
+  width: clamp(48px, 14vw, 62px);
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  border: 2px solid var(--edge);
+  border-radius: 4px;
+  background: transparent;
+}
+.wd-tile.typing {
+  border-color: #7e93a5;
+}
+.wd-tile.correct {
+  background: var(--green);
+  border-color: var(--green);
+}
+.wd-tile.present {
+  background: var(--yellow);
+  border-color: var(--yellow);
+}
+.wd-tile.absent {
+  background: var(--grey);
+  border-color: var(--grey);
+}
+.wd-tile.flip {
+  animation: flip 0.5s ease backwards;
+}
+.wd-tile.shake {
+  animation: shake 0.4s ease;
+}
+
+@keyframes flip {
+  0% {
+    transform: rotateX(0);
+    background: transparent;
+  }
+  50% {
+    transform: rotateX(90deg);
+  }
+  100% {
+    transform: rotateX(0);
+  }
+}
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-5px);
+  }
+  40%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+.wd-result {
+  text-align: center;
+  margin-bottom: 12px;
+}
+.wd-result p {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+
+.wd-keyboard {
+  width: 100%;
+  max-width: 500px;
+  display: grid;
+  gap: 6px;
+}
+.wd-keyrow {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+.wd-key {
+  flex: 1;
+  max-width: 44px;
+  height: 52px;
+  border: 0;
+  border-radius: 5px;
+  background: #4b5f70;
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+}
+.wd-key.wide {
+  flex: 1.6;
+  max-width: 66px;
+  font-size: 0.75rem;
+}
+.wd-key.correct {
+  background: var(--green);
+}
+.wd-key.present {
+  background: var(--yellow);
+}
+.wd-key.absent {
+  background: #222e39;
+  color: #8798a6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wd-tile.flip,
+  .wd-tile.shake {
+    animation: none;
+  }
+}
