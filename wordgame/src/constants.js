@@ -1,5 +1,5 @@
 export const WORD_LEN = 5;
-export const MAX_TRIES = 8;
+export const MAX_TRIES = 6;
 
 export const KEY_ROWS = [
   ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"],
